@@ -1,7 +1,7 @@
 import { SlashCommandBuilder, EmbedBuilder, MessageFlags, PermissionFlagsBits } from 'discord.js';
 import { getColor } from '../../config/bot.js';
 
-const KEY = (guildId) => `guild:${guildId}:blake-partnerships';
+const KEY = (guildId) => `guild:${guildId}:blake-partnerships`;
 const defaults = { settings: { publicEnabled: true, staffEnabled: true, managerRoleId: null, reviewChannelId: null }, applications: [] };
 
 export default {
