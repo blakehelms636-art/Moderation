@@ -1,7 +1,7 @@
 import { SlashCommandBuilder, EmbedBuilder, MessageFlags, PermissionFlagsBits } from 'discord.js';
 import { getColor } from '../../config/bot.js';
 
-const KEY = (guildId) => `guild:${guildId}:blake-partnerships';
+const KEY = (guildId) => `guild:${guildId}:blake-partnerships`;
 
 export default {
   data: new SlashCommandBuilder().setName('partnership-review').setDescription('Review partnership applications')
