@@ -6,7 +6,7 @@ const defaults = { settings: { publicEnabled: true, staffEnabled: true, managerR
 
 export default {
   name: 'blake_partnership_application',
-  async execute(interaction, client) {
+  async execute(interaction, client, args = []) {
     if (!interaction.inGuild()) {
       return interaction.reply({ content: 'Submit partnership applications inside a server.', flags: MessageFlags.Ephemeral });
     }
@@ -15,8 +15,7 @@ export default {
     data.settings ||= { ...defaults.settings };
     data.applications ||= [];
 
-    const title = interaction.message?.embeds?.[0]?.title || '';
-    const type = title.toLowerCase().includes('staff') ? 'staff' : 'public';
+    const type = args[0] === 'staff' ? 'staff' : 'public';
     const enabled = type === 'staff' ? data.settings.staffEnabled !== false : data.settings.publicEnabled !== false;
     if (!enabled) {
       return interaction.reply({ content: 'Applications of this type are currently closed.', flags: MessageFlags.Ephemeral });
