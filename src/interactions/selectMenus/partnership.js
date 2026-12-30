@@ -25,7 +25,7 @@ export default {
       }
 
       const modal = new ModalBuilder()
-        .setCustomId('blake_partnership_application')
+        .setCustomId(`blake_partnership_application:${choice}`)
         .setTitle(choice === 'staff' ? 'Staff Partnership Application' : 'Public Partnership Application');
 
       const serverName = new TextInputBuilder()
