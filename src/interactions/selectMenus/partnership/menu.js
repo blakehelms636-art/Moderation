@@ -1,7 +1,7 @@
 import { ActionRowBuilder, ModalBuilder, TextInputBuilder, TextInputStyle, EmbedBuilder, MessageFlags } from 'discord.js';
 import { getColor } from '../../../config/bot.js';
 
-const KEY = (guildId) => `guild:${guildId}:blake-partnerships';
+const KEY = (guildId) => `guild:${guildId}:blake-partnerships`;
 const isManager = (member, settings) => member.permissions.has('ManageGuild') || Boolean(settings.managerRoleId && member.roles.cache.has(settings.managerRoleId));
 
 export default {
@@ -31,7 +31,7 @@ export default {
     if (staff && !data.settings.staffEnabled) return interaction.reply({ content: 'Staff partnership applications are currently disabled.', flags: MessageFlags.Ephemeral });
     if (!staff && !data.settings.publicEnabled) return interaction.reply({ content: 'Public partnership applications are currently disabled.', flags: MessageFlags.Ephemeral });
 
-    const modal = new ModalBuilder().setCustomId(`blake_partnership_apply_${staff ? 'staff' : 'public'}`).setTitle(staff ? 'Staff Partnership Request' : 'Public Partnership Request');
+    const modal = new ModalBuilder().setCustomId(`blake_partnership_apply:${staff ? 'staff' : 'public'}`).setTitle(staff ? 'Staff Partnership Request' : 'Public Partnership Request');
     const server = new TextInputBuilder().setCustomId('server_name').setLabel('Community / server name').setStyle(TextInputStyle.Short).setMaxLength(80).setRequired(true);
     const invite = new TextInputBuilder().setCustomId('server_invite').setLabel('Permanent Discord invite (optional)').setStyle(TextInputStyle.Short).setMaxLength(200).setRequired(false);
     const contact = new TextInputBuilder().setCustomId('contact').setLabel(staff ? 'Staff contact and role' : 'Owner / contact person').setStyle(TextInputStyle.Short).setMaxLength(100).setRequired(true);
