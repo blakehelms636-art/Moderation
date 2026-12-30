@@ -18,7 +18,7 @@ import { shutdownMusic } from './services/music/playerHandler.js';
 import pkg from '../package.json' with { type: 'json' };
 import { EXPECTED_SCHEMA_VERSION, EXPECTED_SCHEMA_LABEL } from './config/database/schemaVersion.js';
 
-class Blake’s Bot extends Client {
+class BlakesBot extends Client {
   constructor() {
     super({
       intents: [
@@ -388,7 +388,7 @@ class Blake’s Bot extends Client {
 }
 
 try {
-  const bot = new Blake’s Bot();
+  const bot = new BlakesBot();
   
   const setupShutdown = () => {
     process.on('SIGTERM', () => bot.shutdown('SIGTERM'));
@@ -428,4 +428,4 @@ try {
   process.exit(1);
 }
 
-export default Blake’s Bot;
+export default BlakesBot;
